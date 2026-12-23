@@ -94,6 +94,8 @@ export const profileSchema = z
     cvUrl: todoOr(assetOrHttpUrlSchema),
     intro: nonEmptyStringSchema,
     bio: nonEmptyStringSchema,
+    contactIntro: nonEmptyStringSchema,
+    footerNote: nonEmptyStringSchema,
     languages: z.array(spokenLanguageSchema).min(1),
     atAGlance: z.array(atAGlanceItemSchema).min(1),
   })
@@ -202,6 +204,17 @@ export const projectSchema = z
     caseStudyAllowed: z.boolean(),
   })
   .strict();
+
+export const navSectionSchema = z
+  .object({
+    id: nonEmptyStringSchema,
+    label: nonEmptyStringSchema,
+  })
+  .strict();
+
+export const navSectionsSchema = z.array(navSectionSchema).min(1);
+
+export type NavSection = z.infer<typeof navSectionSchema>;
 
 export const projectsSchema = z
   .array(projectSchema)
