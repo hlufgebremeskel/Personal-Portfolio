@@ -23,6 +23,9 @@ const rawProfile: Profile = {
   intro:
     "I build full-stack web applications, and I am moving toward machine learning and AI.",
   bio: "I am a final-year Software Engineering student at Mekelle University, graduating in June 2027 with a CGPA of 3.97/4.00. I build full-stack web applications with React, Next.js, NestJS and PostgreSQL, and I work with a team on a real website for a charity organization in Mekelle, mostly on the backend. My recent courses in machine learning, AI and big data analytics made me want to study these fields in depth, and I am preparing for a master's programme in AI or machine learning in Europe.",
+  contactIntro:
+    "Open to connect about work, projects, or anything related to software and my path.",
+  footerNote: "Thank you for reading.",
   languages: [
     { name: "Tigrigna", level: TODO_VALUE },
     { name: "Amharic", level: TODO_VALUE },
