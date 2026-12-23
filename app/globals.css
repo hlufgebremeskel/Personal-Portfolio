@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Colour tokens: dark is the default theme. */
+:root,
+.dark {
+  --ink: #0a1d21;
+  --pool: #12292e;
+  --reed: #24464d;
+  --sand: #ece7da;
+  --mist: #9fb8b6;
+  --aqua: #3dd6c0;
+  --ochre: #e3a83b;
+  color-scheme: dark;
+}
+
+.light {
+  --ink: #f2f7f6;
+  --pool: #ffffff;
+  --reed: #cfe0de;
+  --sand: #0b2a2e;
+  --mist: #476466;
+  --aqua: #0e7c70;
+  --ochre: #8a5a00;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-pool: var(--pool);
+  --color-reed: var(--reed);
+  --color-sand: var(--sand);
+  --color-mist: var(--mist);
+  --color-aqua: var(--aqua);
+  --color-ochre: var(--ochre);
+
+  --font-sans: var(--font-bricolage-grotesque), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif-4), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --radius-control: 6px;
+  --radius-media: 14px;
+}
+
+@layer base {
+  html {
+    background-color: var(--ink);
+    color: var(--sand);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--ink);
+    color: var(--sand);
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    body {
+      transition:
+        background-color 180ms ease,
+        color 180ms ease;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--aqua);
+    outline-offset: 2px;
+  }
+
+  code,
+  pre {
+    font-family: var(--font-mono);
+  }
+}
