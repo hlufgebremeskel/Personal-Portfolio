@@ -2,7 +2,7 @@
 
 Personal portfolio website for Hluf Gebremeskel, a final-year Software Engineering student at Mekelle University (Ethiopia), preparing for master's scholarships in AI or Machine Learning in Europe and for internships.
 
-Current status: Phase 1 (foundation skeleton with design tokens, theme switching, typed data validation, and CI).
+Current status: Phase 2 (complete responsive home page layout and sections using real content; contact form UI is not connected to a backend yet and The Path is static).
 
 ## Setup
 
@@ -42,13 +42,38 @@ Open `http://localhost:3000` in your browser. All variables in `.env.example` ar
 │  ├─ page.tsx            # Minimal Phase 1 verification page
 │  └─ globals.css         # Tailwind v4 @theme tokens (dark default + light)
 ├─ components/
-│  └─ layout/
-│     ├─ theme-provider.tsx
-│     └─ theme-toggle.tsx
+│  ├─ layout/
+│  │  ├─ home-shell.tsx
+│  │  ├─ identity.tsx
+│  │  ├─ mobile-header.tsx
+│  │  ├─ section-nav.tsx
+│  │  ├─ social-links.tsx
+│  │  ├─ status-indicator.tsx
+│  │  ├─ theme-provider.tsx
+│  │  ├─ theme-toggle.tsx
+│  │  └─ use-active-section.ts
+│  ├─ path/
+│  │  └─ the-path.tsx
+│  ├─ sections/
+│  │  ├─ about.tsx
+│  │  ├─ at-a-glance.tsx
+│  │  ├─ contact.tsx
+│  │  ├─ education-experience.tsx
+│  │  ├─ footer.tsx
+│  │  ├─ project-cover.tsx
+│  │  ├─ projects.tsx
+│  │  └─ skills.tsx
+│  └─ ui/
+│     ├─ button.tsx
+│     ├─ input.tsx
+│     ├─ label.tsx
+│     ├─ sheet.tsx
+│     └─ textarea.tsx
 ├─ data/                  # Zod-validated source of truth for all site content
 │  ├─ education.ts
 │  ├─ experience.ts
 │  ├─ index.ts
+│  ├─ navigation.ts
 │  ├─ profile.ts
 │  ├─ projects.ts
 │  ├─ skills.ts
