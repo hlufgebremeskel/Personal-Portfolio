@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { NavSection } from "@/data";
 import { cn } from "@/lib/utils";
 import { scrollToSection } from "./use-active-section";
@@ -60,6 +61,16 @@ export function SectionNav({
           );
         })}
       </ul>
+
+      <div className="mt-4 border-t border-reed pt-3">
+        <Link
+          href="/resume"
+          onClick={() => onNavigate?.()}
+          className="inline-flex items-center rounded-control py-1.5 font-sans text-[0.9375rem] font-normal text-aqua underline decoration-reed underline-offset-4 transition-colors hover:decoration-aqua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua motion-reduce:transition-none"
+        >
+          Resume
+        </Link>
+      </div>
     </nav>
   );
 }
