@@ -2,7 +2,7 @@
 
 Personal portfolio website for Hluf Gebremeskel, a final-year Software Engineering student at Mekelle University (Ethiopia), preparing for master's scholarships in AI or Machine Learning in Europe and for internships.
 
-Current status: Phase 2 (complete responsive home page layout and sections using real content; contact form UI is not connected to a backend yet and The Path is static).
+Current status: Phase 3 (home page, `/projects` with accessible animated filters, `/projects/[slug]` with optional MDX case studies, and printable `/resume`). Contact form backend and GitHub repository feed are not connected yet.
 
 ## Setup
 
@@ -39,8 +39,16 @@ Open `http://localhost:3000` in your browser. All variables in `.env.example` ar
 .
 ├─ app/
 │  ├─ layout.tsx          # Root layout, Google Fonts, ThemeProvider
-│  ├─ page.tsx            # Minimal Phase 1 verification page
-│  └─ globals.css         # Tailwind v4 @theme tokens (dark default + light)
+│  ├─ page.tsx            # Home page
+│  ├─ projects/
+│  │  ├─ page.tsx         # All projects with accessible filter tabs
+│  │  └─ [slug]/page.tsx  # Project detail and optional MDX case study
+│  ├─ resume/
+│  │  └─ page.tsx         # Online CV with A4 print styles and conditional PDF link
+│  └─ globals.css         # Tailwind v4 @theme tokens and print stylesheet
+├─ content/
+│  └─ projects/
+│     └─ blog-platform.mdx
 ├─ components/
 │  ├─ layout/
 │  │  ├─ home-shell.tsx
@@ -80,6 +88,8 @@ Open `http://localhost:3000` in your browser. All variables in `.env.example` ar
 │  ├─ socials.ts
 │  └─ types.ts
 ├─ lib/
+│  ├─ mdx.ts              # Zod-validated MDX loader and caseStudyAllowed guard
+│  ├─ projects.ts         # Shared featured-first ordering and adjacent lookup
 │  └─ utils.ts            # TODO sentinel helpers and class-name helper
 ├─ docs/
 │  └─ TODO-CONTENT.md     # Log of every missing or unconfirmed content item
