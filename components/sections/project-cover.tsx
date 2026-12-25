@@ -3,7 +3,8 @@ import { cn, resolveOptional, type MaybeTodo } from "@/lib/utils";
 
 interface ProjectCoverProps {
   title: string;
-  coverImage: MaybeTodo<string>;
+  coverImage?: MaybeTodo<string>;
+  sizes?: string;
   className?: string;
 }
 
@@ -17,7 +18,12 @@ function getInitials(title: string): string {
   return title.trim().slice(0, 2).toUpperCase();
 }
 
-export function ProjectCover({ title, coverImage, className }: ProjectCoverProps) {
+export function ProjectCover({
+  title,
+  coverImage,
+  sizes = "(max-width: 639px) 100vw, 192px",
+  className,
+}: ProjectCoverProps) {
   const resolvedImage = resolveOptional(coverImage);
 
   if (resolvedImage) {
@@ -32,7 +38,7 @@ export function ProjectCover({ title, coverImage, className }: ProjectCoverProps
           src={resolvedImage}
           alt={title}
           fill
-          sizes="(max-width: 639px) 100vw, 192px"
+          sizes={sizes}
           className="object-cover"
         />
       </div>
