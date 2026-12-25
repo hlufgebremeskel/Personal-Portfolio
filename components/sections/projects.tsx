@@ -40,7 +40,12 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
               <div className="flex min-w-0 flex-col gap-2.5">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <h3 className="font-sans text-[1.1875rem] leading-snug font-semibold text-sand">
-                    {project.title}
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="rounded-control transition-colors hover:text-aqua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua motion-reduce:transition-none"
+                    >
+                      {project.title}
+                    </Link>
                   </h3>
                   <span className="font-sans text-[0.9375rem] text-mist">
                     {project.type}
