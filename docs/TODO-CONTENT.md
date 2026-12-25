@@ -4,16 +4,16 @@ Every missing or unconfirmed content item is tracked here alongside the file whe
 
 ## Profile and assets (`data/profile.ts`)
 
-| Field                 | Current value | Needed                                                                                     |
-| --------------------- | ------------- | ------------------------------------------------------------------------------------------ |
-| `linkedin`            | `"TODO"`      | LinkedIn profile URL (icon in `data/socials.ts` stays hidden while `TODO`)                 |
-| `avatarUrl`           | `"TODO"`      | Optional portrait image at `public/images/hluf.jpg` (monogram `HG` renders while `TODO`)   |
-| `cvUrl`               | `"TODO"`      | PDF file under `public/cv/` and its root-relative path (CV link stays hidden while `TODO`) |
-| `atAGlance[cv].value` | `"TODO"`      | Display label for the CV row once the PDF is added                                         |
-| `atAGlance[cv].href`  | `"TODO"`      | Link to the CV PDF once added                                                              |
-| `languages[0].level`  | `"TODO"`      | Proficiency level for Tigrigna (e.g. native, CEFR level)                                   |
-| `languages[1].level`  | `"TODO"`      | Proficiency level for Amharic                                                              |
-| `languages[2].level`  | `"TODO"`      | Proficiency level for English                                                              |
+| Field                 | Current value | Needed                                                                                                                                                    |
+| --------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `linkedin`            | `"TODO"`      | LinkedIn profile URL (icon in `data/socials.ts` stays hidden while `TODO`)                                                                                |
+| `avatarUrl`           | `"TODO"`      | Optional portrait image at `public/images/hluf.jpg` (monogram `HG` renders while `TODO`)                                                                  |
+| `cvUrl`               | `"TODO"`      | PDF file at `public/cv/Hluf-Gebremeskel-CV.pdf` and its root-relative path (CV row on `/` and Download PDF button on `/resume` stay hidden while missing) |
+| `atAGlance[cv].value` | `"TODO"`      | Display label for the CV row once the PDF is added                                                                                                        |
+| `atAGlance[cv].href`  | `"TODO"`      | Link to the CV PDF once added                                                                                                                             |
+| `languages[0].level`  | `"TODO"`      | Proficiency level for Tigrigna (e.g. native, CEFR level)                                                                                                  |
+| `languages[1].level`  | `"TODO"`      | Proficiency level for Amharic                                                                                                                             |
+| `languages[2].level`  | `"TODO"`      | Proficiency level for English                                                                                                                             |
 
 ## Experience (`data/experience.ts`)
 
@@ -44,3 +44,10 @@ Every missing or unconfirmed content item is tracked here alongside the file whe
 | `github-user-finder`   | `repoUrl`, `demoUrl`, `coverImage`                        | Add GitHub repository URL, live demo URL, and cover image if available.                                                                                                                                |
 | `notespace`            | `repoUrl`, `demoUrl`, `coverImage`                        | Add GitHub repository URL, live demo URL, and cover image if available.                                                                                                                                |
 | `skyline`              | `repoUrl`, `demoUrl`, `coverImage`                        | Add GitHub repository URL, live demo URL, and cover image if available.                                                                                                                                |
+
+## Case studies (`content/projects/blog-platform.mdx`)
+
+| Field or section                                                                                        | Current state   | Needed                                                                                                 |
+| ------------------------------------------------------------------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------ |
+| Frontmatter `role`, `date`, `status`, `architecture`, `challenges`, `outcomes`, `demoUrl`, `coverImage` | `"TODO"`        | Fill in verified details from the repository (hidden while `"TODO"`)                                   |
+| Body sections (MDX comments)                                                                            | `TODO` comments | Add motivation, architecture notes, authoring/auth workflow, deployment details, and verified outcomes |
