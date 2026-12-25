@@ -98,3 +98,45 @@
     font-family: var(--font-mono);
   }
 }
+
+@page {
+  size: A4;
+  margin: 14mm 16mm;
+}
+
+@media print {
+  :root,
+  .dark,
+  .light {
+    --ink: #ffffff;
+    --pool: #ffffff;
+    --reed: #cfe0de;
+    --sand: #0b2a2e;
+    --mist: #476466;
+    --aqua: #0e7c70;
+    --ochre: #8a5a00;
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background-color: #ffffff !important;
+    color: #0b2a2e !important;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+
+  .status-dot-pulse {
+    animation: none !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: #0b2a2e;
+    text-decoration: none;
+  }
+}

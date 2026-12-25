@@ -47,7 +47,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <body className="min-h-screen bg-ink font-serif text-sand antialiased">
         <a
           href="#main-content"
-          className="sr-only rounded-control border border-reed bg-pool px-3 py-2 font-sans text-[0.9375rem] text-aqua focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:outline-2 focus:outline-offset-2 focus:outline-aqua"
+          className="sr-only rounded-control border border-reed bg-pool px-3 py-2 font-sans text-[0.9375rem] text-aqua focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:outline-2 focus:outline-offset-2 focus:outline-aqua print:hidden"
         >
           Skip to content
         </a>
