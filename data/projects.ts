@@ -11,16 +11,6 @@ const rawProjects: Project[] = [
       "A real website for a charity organization in Mekelle, built with a team. I work on the frontend and mostly the backend.",
     stack: ["React", "NestJS", "PostgreSQL"],
     repoUrl: TODO_VALUE,
-    repoLinks: [
-      {
-        label: "Backend repository",
-        url: "https://github.com/hlufgebremeskel/fremnatos-backend",
-      },
-      {
-        label: "Frontend repository",
-        url: "https://github.com/hlufgebremeskel/fremnatos-frontend",
-      },
-    ],
     demoUrl: TODO_VALUE,
     coverImage: TODO_VALUE,
     caseStudyAllowed: false,

@@ -1,6 +1,6 @@
 export { education, plannedMilestone } from "./education";
 export { experiences } from "./experience";
-export { navSections } from "./navigation";
+export { navSections, siteNavLinks } from "./navigation";
 export { profile } from "./profile";
 export { projects } from "./projects";
 export { skills } from "./skills";

@@ -1,11 +1,10 @@
 import { navSectionsSchema, parseDataOrThrow, type NavSection } from "./types";
 
 const rawNavSections: NavSection[] = [
-  { id: "at-a-glance", label: "At a glance" },
+  { id: "home", label: "Home" },
   { id: "about", label: "About" },
-  { id: "education-experience", label: "Education and experience" },
   { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
+  { id: "resume", label: "Resume" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -14,3 +13,11 @@ export const navSections = parseDataOrThrow(
   rawNavSections,
   "data/navigation.ts",
 );
+
+export const siteNavLinks = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/projects", label: "Projects" },
+  { href: "/resume", label: "Resume" },
+  { href: "/contact", label: "Contact" },
+] as const;

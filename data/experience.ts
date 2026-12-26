@@ -17,16 +17,7 @@ const rawExperiences: ExperienceItem[] = [
       TODO_VALUE,
     ],
     stack: ["React", "NestJS (microservices)", "PostgreSQL"],
-    links: [
-      {
-        label: "Backend repository",
-        url: "https://github.com/hlufgebremeskel/fremnatos-backend",
-      },
-      {
-        label: "Frontend repository",
-        url: "https://github.com/hlufgebremeskel/fremnatos-frontend",
-      },
-    ],
+    links: [],
   },
 ];
 
