@@ -45,7 +45,9 @@ export function getAdjacentProjects(
   items: ReadonlyArray<Project>,
   slug: string,
 ): { previous: Project | null; next: Project | null } {
-  const ordered = getOrderedProjects(items);
+  const ordered = getOrderedProjects(items).filter(
+    (project) => project.caseStudyAllowed,
+  );
   const index = ordered.findIndex((project) => project.slug === slug);
   if (index === -1) {
     return { previous: null, next: null };
