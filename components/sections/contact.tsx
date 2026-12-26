@@ -1,41 +1,44 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { z } from "zod";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  contactFieldsSchema,
+  type ContactErrors,
+  type ContactField,
+} from "@/lib/contact";
 
-const contactSchema = z.object({
-  name: z.string().trim().min(1, "Enter your name."),
-  email: z
-    .string()
-    .trim()
-    .min(1, "Enter your email address.")
-    .refine((value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value), {
-      message: "Enter a valid email address.",
-    }),
-  message: z
-    .string()
-    .trim()
-    .min(10, "Write a short message of at least 10 characters."),
-});
-
-type ContactField = "name" | "email" | "message";
-type ContactErrors = Partial<Record<ContactField, string>>;
+type SubmitState = "idle" | "sending" | "success" | "error";
 
 interface ContactSectionProps {
   intro: string;
   email: string;
+  compact?: boolean;
 }
 
-export function ContactSection({ intro, email }: ContactSectionProps) {
+interface ContactApiResponse {
+  ok?: boolean;
+  message?: string;
+  error?: string;
+  errors?: ContactErrors;
+}
+
+export function ContactSection({ intro, email, compact = false }: ContactSectionProps) {
   const [name, setName] = useState("");
   const [senderEmail, setSenderEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<ContactErrors>({});
-  const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [submitState, setSubmitState] = useState<SubmitState>("idle");
+  const [statusMessage, setStatusMessage] = useState<string>("");
+  const startedAtRef = useRef<number>(0);
+
+  useEffect(() => {
+    startedAtRef.current = Date.now();
+  }, []);
 
   function clearFieldError(field: ContactField) {
     setErrors((current) => {
@@ -46,14 +49,20 @@ export function ContactSection({ intro, email }: ContactSectionProps) {
       delete next[field];
       return next;
     });
-    if (statusMessage) {
-      setStatusMessage(null);
+
+    if (submitState === "error" || submitState === "success") {
+      setSubmitState("idle");
+      setStatusMessage("");
     }
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const result = contactSchema.safeParse({
+    if (submitState === "sending") {
+      return;
+    }
+
+    const result = contactFieldsSchema.safeParse({
       name,
       email: senderEmail,
       message,
@@ -68,15 +77,66 @@ export function ContactSection({ intro, email }: ContactSectionProps) {
         }
       }
       setErrors(nextErrors);
-      setStatusMessage(null);
+      setSubmitState("error");
+      setStatusMessage("Check the highlighted fields and try again.");
       return;
     }
 
     setErrors({});
-    setStatusMessage(
-      "This form is not connected yet. Please send your message directly using the email link above.",
-    );
+    setSubmitState("sending");
+    setStatusMessage("Sending your message.");
+
+    const startedAt = startedAtRef.current || Date.now();
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: result.data.name,
+          email: result.data.email,
+          message: result.data.message,
+          website,
+          startedAt,
+        }),
+      });
+
+      let payload: ContactApiResponse = {};
+      try {
+        payload = (await response.json()) as ContactApiResponse;
+      } catch {
+        payload = {};
+      }
+
+      if (!response.ok) {
+        if (payload.errors) {
+          setErrors(payload.errors);
+        }
+        setSubmitState("error");
+        setStatusMessage(
+          payload.error ??
+            "Could not send your message. Try again shortly or use the email link above.",
+        );
+        return;
+      }
+
+      setName("");
+      setSenderEmail("");
+      setMessage("");
+      setWebsite("");
+      setErrors({});
+      startedAtRef.current = Date.now();
+      setSubmitState("success");
+      setStatusMessage(payload.message ?? "Message sent. Thank you for reaching out.");
+    } catch {
+      setSubmitState("error");
+      setStatusMessage(
+        "A network error stopped your message from sending. Check your connection and try again, or use the email link above.",
+      );
+    }
   }
+
+  const isSending = submitState === "sending";
 
   return (
     <section
@@ -84,31 +144,64 @@ export function ContactSection({ intro, email }: ContactSectionProps) {
       aria-labelledby="contact-heading"
       className="scroll-mt-16 lg:scroll-mt-12"
     >
-      <h2
-        id="contact-heading"
-        className="mb-6 font-sans text-[1.75rem] leading-[1.2] font-semibold tracking-[-0.015em] text-sand"
-      >
-        Contact
-      </h2>
-
-      <p className="max-w-[65ch] font-serif text-[1.125rem] leading-[1.65] text-sand">
-        {intro}
-      </p>
-
-      <div className="mt-5">
-        <a
-          href={`mailto:${email}`}
-          className="inline-block font-sans text-[clamp(1.125rem,2.6vw,1.625rem)] leading-snug font-semibold [overflow-wrap:anywhere] text-aqua underline decoration-reed underline-offset-4 transition-colors hover:decoration-aqua motion-reduce:transition-none"
+      {compact ? (
+        <h2
+          id="contact-heading"
+          className="mb-2 font-display text-xl font-semibold tracking-[-0.02em] text-sand"
         >
-          {email}
-        </a>
-      </div>
+          Send a message
+        </h2>
+      ) : (
+        <>
+          <h2
+            id="contact-heading"
+            className="mb-6 font-display text-[1.75rem] leading-[1.2] font-semibold tracking-[-0.015em] text-sand"
+          >
+            Contact
+          </h2>
+
+          <p className="max-w-[65ch] font-sans text-[1.0625rem] leading-[1.65] text-mist">
+            {intro}
+          </p>
+
+          <div className="mt-5">
+            <a
+              href={`mailto:${email}`}
+              className="inline-block font-display text-[clamp(1.125rem,2.6vw,1.625rem)] leading-snug font-semibold [overflow-wrap:anywhere] text-sand underline decoration-reed-strong underline-offset-4 transition-colors hover:decoration-aqua motion-reduce:transition-none"
+            >
+              {email}
+            </a>
+          </div>
+        </>
+      )}
 
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="mt-10 flex flex-col gap-5 border-t border-reed pt-8"
+        aria-busy={isSending}
+        className={
+          compact
+            ? "relative mt-6 flex flex-col gap-5"
+            : "relative mt-10 flex flex-col gap-5 border-t border-reed pt-8"
+        }
       >
+        {/* Honeypot field: kept out of keyboard tab order and assistive tech. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-[9999px] h-0 w-0 overflow-hidden"
+        >
+          <label htmlFor="contact-website">Website</label>
+          <input
+            id="contact-website"
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={website}
+            onChange={(event) => setWebsite(event.target.value)}
+          />
+        </div>
+
         <div className="flex flex-col gap-2">
           <Label htmlFor="contact-name">Name</Label>
           <Input
@@ -116,6 +209,7 @@ export function ContactSection({ intro, email }: ContactSectionProps) {
             name="name"
             type="text"
             autoComplete="name"
+            disabled={isSending}
             value={name}
             onChange={(event) => {
               setName(event.target.value);
@@ -142,6 +236,7 @@ export function ContactSection({ intro, email }: ContactSectionProps) {
             name="email"
             type="email"
             autoComplete="email"
+            disabled={isSending}
             value={senderEmail}
             onChange={(event) => {
               setSenderEmail(event.target.value);
@@ -166,6 +261,7 @@ export function ContactSection({ intro, email }: ContactSectionProps) {
           <Textarea
             id="contact-message"
             name="message"
+            disabled={isSending}
             value={message}
             onChange={(event) => {
               setMessage(event.target.value);
@@ -186,18 +282,27 @@ export function ContactSection({ intro, email }: ContactSectionProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-4 pt-1">
-          <Button type="submit">Send message</Button>
+          <Button type="submit" disabled={isSending}>
+            {isSending ? "Sending..." : "Send message"}
+          </Button>
         </div>
 
-        {statusMessage ? (
-          <p
-            role="status"
-            aria-live="polite"
-            className="max-w-[65ch] font-sans text-[0.9375rem] leading-relaxed text-mist"
-          >
-            {statusMessage}
-          </p>
-        ) : null}
+        <div aria-live="polite" aria-atomic="true">
+          {statusMessage ? (
+            <p
+              role={submitState === "error" ? "alert" : "status"}
+              className={
+                submitState === "error"
+                  ? "max-w-[65ch] font-sans text-[0.9375rem] leading-relaxed text-ochre"
+                  : submitState === "success"
+                    ? "max-w-[65ch] font-sans text-[0.9375rem] leading-relaxed text-aqua"
+                    : "max-w-[65ch] font-sans text-[0.9375rem] leading-relaxed text-mist"
+              }
+            >
+              {statusMessage}
+            </p>
+          ) : null}
+        </div>
       </form>
     </section>
   );

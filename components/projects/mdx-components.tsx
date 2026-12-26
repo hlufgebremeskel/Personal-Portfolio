@@ -5,7 +5,7 @@ export const mdxComponents = {
   h2: ({ className, ...props }: ComponentPropsWithoutRef<"h2">) => (
     <h2
       className={cn(
-        "mt-10 mb-4 font-sans text-[1.5rem] leading-[1.25] font-semibold tracking-[-0.015em] text-sand",
+        "mt-10 mb-4 font-display text-[1.5rem] leading-[1.25] font-semibold tracking-[-0.02em] text-sand",
         className,
       )}
       {...props}
@@ -14,7 +14,7 @@ export const mdxComponents = {
   h3: ({ className, ...props }: ComponentPropsWithoutRef<"h3">) => (
     <h3
       className={cn(
-        "mt-8 mb-3 font-sans text-[1.1875rem] leading-snug font-semibold text-sand",
+        "mt-8 mb-3 font-display text-[1.1875rem] leading-snug font-semibold text-sand",
         className,
       )}
       {...props}
@@ -23,7 +23,7 @@ export const mdxComponents = {
   p: ({ className, ...props }: ComponentPropsWithoutRef<"p">) => (
     <p
       className={cn(
-        "my-4 max-w-[65ch] font-serif text-[1.125rem] leading-[1.65] text-sand",
+        "my-4 max-w-[65ch] font-sans text-[1rem] leading-[1.75] text-mist",
         className,
       )}
       {...props}
@@ -32,7 +32,7 @@ export const mdxComponents = {
   ul: ({ className, ...props }: ComponentPropsWithoutRef<"ul">) => (
     <ul
       className={cn(
-        "my-4 flex max-w-[65ch] list-disc flex-col gap-2 pl-5 font-serif text-[1.0625rem] leading-relaxed text-sand marker:text-aqua",
+        "my-4 flex max-w-[65ch] list-disc flex-col gap-2 pl-5 font-sans text-[1rem] leading-relaxed text-sand marker:text-mist",
         className,
       )}
       {...props}
@@ -41,7 +41,7 @@ export const mdxComponents = {
   ol: ({ className, ...props }: ComponentPropsWithoutRef<"ol">) => (
     <ol
       className={cn(
-        "my-4 flex max-w-[65ch] list-decimal flex-col gap-2 pl-5 font-serif text-[1.0625rem] leading-relaxed text-sand marker:text-aqua",
+        "my-4 flex max-w-[65ch] list-decimal flex-col gap-2 pl-5 font-sans text-[1rem] leading-relaxed text-sand marker:text-mist",
         className,
       )}
       {...props}
@@ -89,7 +89,7 @@ export const mdxComponents = {
   code: ({ className, ...props }: ComponentPropsWithoutRef<"code">) => (
     <code
       className={cn(
-        "rounded-control border border-reed bg-pool px-1.5 py-0.5 font-mono text-[0.875rem] text-aqua",
+        "rounded-control border border-reed bg-pool px-1.5 py-0.5 font-mono text-[0.875rem] text-sand",
         className,
       )}
       {...props}
