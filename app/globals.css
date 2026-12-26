@@ -2,45 +2,128 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Colour tokens: dark is the default theme. */
+/* Dark theme (default): pure neutral black with vivid vermilion orange accents. */
 :root,
 .dark {
-  --ink: #0a1d21;
-  --pool: #12292e;
-  --reed: #24464d;
-  --sand: #ece7da;
-  --mist: #9fb8b6;
-  --aqua: #3dd6c0;
-  --ochre: #e3a83b;
+  --ink: #000000;
+  --pool: #0d0d0d;
+  --elevated: #171717;
+  --reed: #262626;
+  --reed-strong: #404040;
+  --sand: #f5f5f5;
+  --mist: #a3a3a3;
+  --tone-muted: #7a7a7a;
+  --aqua: #f05a28;
+  --accent-ink: #000000;
+  --ochre: #e5a93b;
+  --status: #22c55e;
+
+  --hero-bg: #000000;
+  --hero-fg: #ffffff;
+  --hero-muted: #b8b8b8;
+  --hero-line: rgba(255, 255, 255, 0.14);
+  --hero-ghost: rgba(240, 90, 40, 0.14);
+
+  --header-bg: #000000;
+  --header-fg: #ffffff;
+  --header-muted: #a3a3a3;
+  --header-line: #262626;
+
+  --cta-card-bg: #f5f5f5;
+  --cta-card-fg: #0a0a0a;
+  --cta-card-muted: #525252;
+  --cta-card-arrow-bg: #f05a28;
+  --cta-card-arrow-fg: #000000;
+
+  --preview-card-bg: #0d0d0d;
+  --preview-card-fg: #f5f5f5;
+  --preview-card-border: #2c2c2c;
+
+  --grid-line: rgba(255, 255, 255, 0.14);
   color-scheme: dark;
 }
 
+/* Studio orange theme (replaces plain light mode): vermilion hero + crisp white canvas. */
 .light {
-  --ink: #f2f7f6;
+  --ink: #f5f5f4;
   --pool: #ffffff;
-  --reed: #cfe0de;
-  --sand: #0b2a2e;
-  --mist: #476466;
-  --aqua: #0e7c70;
-  --ochre: #8a5a00;
+  --elevated: #ececeb;
+  --reed: #dfdedc;
+  --reed-strong: #c2c1be;
+  --sand: #0a0a0a;
+  --mist: #595959;
+  --tone-muted: #6b6b6b;
+  --aqua: #c83c12;
+  --accent-ink: #ffffff;
+  --ochre: #9a5b00;
+  --status: #16a34a;
+
+  --hero-bg: #d44316;
+  --hero-fg: #ffffff;
+  --hero-muted: rgba(255, 255, 255, 0.9);
+  --hero-line: rgba(255, 255, 255, 0.18);
+  --hero-ghost: rgba(255, 255, 255, 0.14);
+
+  --header-bg: #d44316;
+  --header-fg: #ffffff;
+  --header-muted: rgba(255, 255, 255, 0.85);
+  --header-line: rgba(255, 255, 255, 0.22);
+
+  --cta-card-bg: #0a0a0a;
+  --cta-card-fg: #ffffff;
+  --cta-card-muted: #a3a3a3;
+  --cta-card-arrow-bg: #ffffff;
+  --cta-card-arrow-fg: #0a0a0a;
+
+  --preview-card-bg: #ffffff;
+  --preview-card-fg: #0a0a0a;
+  --preview-card-border: rgba(255, 255, 255, 0.95);
+
+  --grid-line: rgba(0, 0, 0, 0.08);
   color-scheme: light;
 }
 
 @theme inline {
   --color-ink: var(--ink);
   --color-pool: var(--pool);
+  --color-elevated: var(--elevated);
   --color-reed: var(--reed);
+  --color-reed-strong: var(--reed-strong);
   --color-sand: var(--sand);
   --color-mist: var(--mist);
+  --color-tone-muted: var(--tone-muted);
   --color-aqua: var(--aqua);
+  --color-accent-ink: var(--accent-ink);
   --color-ochre: var(--ochre);
+  --color-status: var(--status);
 
-  --font-sans: var(--font-bricolage-grotesque), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-source-serif-4), ui-serif, Georgia, serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --color-hero-bg: var(--hero-bg);
+  --color-hero-fg: var(--hero-fg);
+  --color-hero-muted: var(--hero-muted);
+
+  --color-header-bg: var(--header-bg);
+  --color-header-fg: var(--header-fg);
+  --color-header-muted: var(--header-muted);
+  --color-header-line: var(--header-line);
+
+  --color-cta-card-bg: var(--cta-card-bg);
+  --color-cta-card-fg: var(--cta-card-fg);
+  --color-cta-card-muted: var(--cta-card-muted);
+  --color-cta-card-arrow-bg: var(--cta-card-arrow-bg);
+  --color-cta-card-arrow-fg: var(--cta-card-arrow-fg);
+
+  --color-preview-card-bg: var(--preview-card-bg);
+  --color-preview-card-fg: var(--preview-card-fg);
+  --color-preview-card-border: var(--preview-card-border);
+
+  --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
   --radius-control: 6px;
-  --radius-media: 14px;
+  --radius-card: 10px;
+  --radius-media: 12px;
 }
 
 @layer base {
@@ -54,8 +137,8 @@
   body {
     background-color: var(--ink);
     color: var(--sand);
-    font-family: var(--font-serif);
-    font-size: 1.125rem;
+    font-family: var(--font-sans);
+    font-size: 1rem;
     line-height: 1.65;
   }
 
@@ -67,7 +150,7 @@
     }
 
     .status-dot-pulse {
-      animation: status-pulse 2.8s ease-in-out infinite;
+      animation: status-pulse 2.6s ease-in-out infinite;
     }
   }
 
@@ -79,13 +162,13 @@
     }
 
     50% {
-      opacity: 0.45;
-      transform: scale(0.92);
+      opacity: 0.4;
+      transform: scale(0.9);
     }
   }
 
   dialog::backdrop {
-    background-color: color-mix(in srgb, var(--ink) 72%, transparent);
+    background-color: color-mix(in srgb, #000000 72%, transparent);
   }
 
   :focus-visible {
@@ -110,18 +193,23 @@
   .light {
     --ink: #ffffff;
     --pool: #ffffff;
-    --reed: #cfe0de;
-    --sand: #0b2a2e;
-    --mist: #476466;
-    --aqua: #0e7c70;
+    --elevated: #f5f5f5;
+    --reed: #d4d4d4;
+    --reed-strong: #a3a3a3;
+    --sand: #0a0a0a;
+    --mist: #525252;
+    --tone-muted: #666666;
+    --aqua: #0a0a0a;
+    --accent-ink: #ffffff;
     --ochre: #8a5a00;
+    --status: #16a34a;
     color-scheme: light;
   }
 
   html,
   body {
     background-color: #ffffff !important;
-    color: #0b2a2e !important;
+    color: #0a0a0a !important;
     font-size: 10pt;
     line-height: 1.45;
   }
@@ -136,7 +224,7 @@
   }
 
   a {
-    color: #0b2a2e;
+    color: #0a0a0a;
     text-decoration: none;
   }
 }

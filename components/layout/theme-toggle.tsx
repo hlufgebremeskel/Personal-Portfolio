@@ -3,6 +3,7 @@
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useSyncExternalStore } from "react";
+import { cn } from "@/lib/utils";
 
 const emptySubscribe = () => () => {};
 
@@ -14,7 +15,17 @@ function useIsMounted(): boolean {
   );
 }
 
-export function ThemeToggle() {
+interface ThemeToggleProps {
+  compact?: boolean;
+  onHero?: boolean;
+  className?: string;
+}
+
+export function ThemeToggle({
+  compact = false,
+  onHero = false,
+  className,
+}: ThemeToggleProps) {
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = useIsMounted();
 
@@ -22,28 +33,36 @@ export function ThemeToggle() {
   const nextTheme = isDark ? "light" : "dark";
   const label = mounted
     ? isDark
-      ? "Switch to light theme"
-      : "Switch to dark theme"
+      ? "Switch to orange theme"
+      : "Switch to black theme"
     : "Toggle colour theme";
-  const text = mounted ? (isDark ? "Light theme" : "Dark theme") : "Theme";
+  const text = mounted ? (isDark ? "Orange" : "Black") : "Theme";
 
   return (
     <button
       type="button"
       onClick={() => setTheme(nextTheme)}
       aria-label={label}
-      className="inline-flex items-center gap-2 rounded-control border border-reed bg-pool px-3 py-2 font-sans text-[0.9375rem] leading-none text-sand transition-colors hover:border-aqua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua"
+      title={label}
+      className={cn(
+        "inline-flex items-center justify-center rounded-control border font-mono text-xs leading-none font-medium tracking-[0.04em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none",
+        onHero
+          ? "border-header-line bg-transparent text-header-fg hover:border-header-fg focus-visible:outline-header-fg"
+          : "border-reed bg-pool text-mist hover:border-reed-strong hover:text-sand focus-visible:outline-aqua",
+        compact ? "h-9 w-9 p-0" : "gap-2 px-3 py-2",
+        className,
+      )}
     >
       {mounted ? (
         isDark ? (
-          <Sun className="h-4 w-4 shrink-0 text-aqua" aria-hidden="true" />
+          <Sun className="h-4 w-4 shrink-0" aria-hidden="true" />
         ) : (
-          <Moon className="h-4 w-4 shrink-0 text-aqua" aria-hidden="true" />
+          <Moon className="h-4 w-4 shrink-0" aria-hidden="true" />
         )
       ) : (
         <span className="h-4 w-4 shrink-0" aria-hidden="true" />
       )}
-      <span>{text}</span>
+      {compact ? null : <span>{text}</span>}
     </button>
   );
 }

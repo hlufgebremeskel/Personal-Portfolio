@@ -40,7 +40,7 @@ export function SocialLinks({ socials }: SocialLinksProps) {
               aria-label={ariaLabel}
               target={isExternal ? "_blank" : undefined}
               rel={isExternal ? "noreferrer noopener" : undefined}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-control border border-reed bg-pool text-mist transition-colors hover:border-aqua hover:text-aqua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua motion-reduce:transition-none"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-control border border-reed bg-pool text-mist transition-colors hover:border-reed-strong hover:text-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua motion-reduce:transition-none"
             >
               <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
             </a>
