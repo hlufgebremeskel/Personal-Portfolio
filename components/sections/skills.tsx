@@ -1,4 +1,4 @@
-import { Database, Code2 } from "lucide-react";
+import { Code2, Database } from "lucide-react";
 import type { IconType } from "react-icons";
 import { FaJava } from "react-icons/fa6";
 import {
@@ -30,7 +30,7 @@ interface SkillsSectionProps {
 
 type SkillIconComponent = IconType | typeof Database;
 
-const iconBySkill: Record<string, SkillIconComponent> = {
+export const iconBySkill: Record<string, SkillIconComponent> = {
   Python: SiPython,
   Java: FaJava,
   "C++": SiCplusplus,
@@ -57,36 +57,38 @@ const iconBySkill: Record<string, SkillIconComponent> = {
 
 export function SkillsSection({ skills }: SkillsSectionProps) {
   return (
-    <section
-      id="skills"
-      aria-labelledby="skills-heading"
-      className="scroll-mt-16 lg:scroll-mt-12"
-    >
-      <h2
-        id="skills-heading"
-        className="mb-6 font-sans text-[1.75rem] leading-[1.2] font-semibold tracking-[-0.015em] text-sand"
-      >
-        Skills
-      </h2>
+    <section aria-labelledby="skills-heading" className="flex flex-col gap-6">
+      <div className="flex flex-col gap-1">
+        <span className="font-mono text-xs text-mist">03</span>
+        <h2
+          id="skills-heading"
+          className="font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-tight font-semibold tracking-[-0.025em] text-sand"
+        >
+          Skills and tools
+        </h2>
+      </div>
 
-      <div className="border-t border-reed">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {skills.groups.map((group) => (
           <div
             key={group.id}
-            className="grid grid-cols-1 gap-3 border-b border-reed py-5 sm:grid-cols-[140px_1fr] sm:items-baseline sm:gap-6"
+            className="flex flex-col gap-4 rounded-card border border-reed bg-pool p-5"
           >
-            <h3 className="font-sans text-[0.9375rem] font-medium text-mist">
+            <h3 className="font-mono text-xs font-medium tracking-[0.06em] text-mist">
               {group.name}
             </h3>
-            <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-2.5 p-0">
+            <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
               {group.items.map((item) => {
                 const Icon = iconBySkill[item] ?? Code2;
                 return (
                   <li
                     key={item}
-                    className="inline-flex items-center gap-2 font-sans text-[0.9375rem] leading-snug text-sand"
+                    className="inline-flex items-center gap-2 rounded-control border border-reed bg-ink px-2.5 py-1.5 font-sans text-[0.875rem] leading-none text-sand"
                   >
-                    <Icon className="h-4 w-4 shrink-0 text-aqua" aria-hidden="true" />
+                    <Icon
+                      className="h-3.5 w-3.5 shrink-0 text-mist"
+                      aria-hidden="true"
+                    />
                     <span>{item}</span>
                   </li>
                 );
@@ -97,15 +99,15 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
       </div>
 
       {skills.currentlyLearning.length > 0 ? (
-        <div className="mt-8">
-          <h3 className="mb-3 font-sans text-[1.0625rem] font-semibold text-sand">
+        <div className="rounded-card border border-reed bg-pool p-5 sm:p-6">
+          <h3 className="mb-3 font-mono text-xs font-medium tracking-[0.06em] text-ochre">
             Currently learning
           </h3>
           <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
             {skills.currentlyLearning.map((topic) => (
               <li
                 key={topic}
-                className="rounded-control border border-reed bg-pool px-3 py-1.5 font-sans text-[0.9375rem] leading-snug text-mist"
+                className="rounded-control border border-reed bg-ink px-3 py-1.5 font-sans text-[0.875rem] text-sand"
               >
                 {topic}
               </li>

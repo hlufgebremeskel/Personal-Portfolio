@@ -36,37 +36,41 @@ Install only the dependencies needed for the active phase; install the rest when
 
 ## Design system
 
-Concept: an engineer's notebook on deep teal ink. Quiet, disciplined, editorial. Spend boldness in one place only: "The Path" (scroll-drawn SVG timeline in Education and experience). Everything else stays calm.
+Concept: stark, editorial pure-black architecture (no blue or teal cast). Five dedicated pages (`/`, `/about`, `/projects`, `/resume`, `/contact`) plus `/projects/[slug]`, all sharing a persistent header and footer.
 
 ### Colour tokens (`app/globals.css` with `@theme`)
 
-Dark is the default theme. Token names stay identical across themes; only values change.
+Dark (pure black + vermilion orange accent) is the default theme. The toggle switches to the Orange Studio theme (vermilion `#D44316` hero + crisp `#F5F5F4` editorial white canvas, inspired by the user's reference images, with zero portrait photo).
 
-| Token   | Dark      | Light     | Role                              |
-| ------- | --------- | --------- | --------------------------------- |
-| `ink`   | `#0A1D21` | `#F2F7F6` | Page background                   |
-| `pool`  | `#12292E` | `#FFFFFF` | Raised surfaces, inputs           |
-| `reed`  | `#24464D` | `#CFE0DE` | Hairlines                         |
-| `sand`  | `#ECE7DA` | `#0B2A2E` | Primary text                      |
-| `mist`  | `#9FB8B6` | `#476466` | Muted text                        |
-| `aqua`  | `#3DD6C0` | `#0E7C70` | Primary accent, links, focus ring |
-| `ochre` | `#E3A83B` | `#8A5A00` | Future/next step, status dot      |
+| Token        | Dark (default) | Orange Studio | Role                                        |
+| ------------ | -------------- | ------------- | ------------------------------------------- |
+| `ink`        | `#000000`      | `#F5F5F4`     | Page background                             |
+| `pool`       | `#0D0D0D`      | `#FFFFFF`     | Raised surfaces, cards                      |
+| `elevated`   | `#171717`      | `#ECECEB`     | Hover surfaces                              |
+| `reed`       | `#262626`      | `#DFDEDC`     | Hairlines                                   |
+| `sand`       | `#F5F5F5`      | `#0A0A0A`     | Primary text                                |
+| `mist`       | `#A3A3A3`      | `#595959`     | Muted text                                  |
+| `tone-muted` | `#7A7A7A`      | `#6B6B6B`     | Dual-tone secondary display words           |
+| `aqua`       | `#F05A28`      | `#C83C12`     | Vermilion orange accent and primary buttons |
+| `accent-ink` | `#000000`      | `#FFFFFF`     | Text on `bg-aqua` buttons                   |
+| `hero-bg`    | `#000000`      | `#D44316`     | Hero and CTA band background                |
+| `ochre`      | `#E5A93B`      | `#9A5B00`     | Planned future step, form errors            |
+| `status`     | `#22C55E`      | `#16A34A`     | Live availability dot                       |
 
-All intended text/background pairs pass WCAG AA (4.5:1): on `bg-aqua`, use `text-ink` or `text-pool` (never `text-sand`).
+All intended text/background pairs pass WCAG AA (4.5:1): on `bg-aqua`, always use `text-accent-ink`.
 
 ### Typography (`next/font/google`)
 
-- `Bricolage Grotesque`: name, headings, navigation, buttons, labels (`--font-sans`)
-- `Source Serif 4`: reading text (`--font-serif`), body `18px`, line-height `1.65`, max line length `65ch`
-- `JetBrains Mono`: only inside code blocks (`--font-mono`)
-- Scale: name `clamp(3rem, 5.2vw, 5rem)`, weight `700`, letter-spacing `-0.02em`, line-height `1`; section headings `1.75rem`; interface text `0.9375rem`
-- Sentence case everywhere. No all-caps labels, no small eyebrow text above headings, no `A · B · C` meta strings, no arrows appended to links.
+- `Syne`: display headings, brand mark, primary buttons (`--font-display`)
+- `Instrument Sans`: body copy, navigation, labels (`--font-sans`)
+- `Geist Mono`: index numbers, stack tags, dates, live clock, code blocks (`--font-mono`)
 
 ### Shape and surface
 
-- Structure from `1px` `reed` hairlines, not shadows. No box-shadows, gradient washes, glow, or glassmorphism.
-- Two corner radii only: `6px` (buttons, inputs, chips) and `14px` (images, media).
-- Use rows, definition lists, and hairline-separated groups rather than identical cards.
+- Uniform `120px` × `120px` square grid (`CrosshairGrid`), visible in both themes and hidden in print.
+- Structure from `1px` `reed` hairlines on pure black, not drop shadows, glow, or glassmorphism.
+- Radii: `6px` (`control`), `10px` (`card`), `12px` (`media`).
+- Projects without cover images render bespoke monochrome geometric poster SVGs unique to each slug.
 
 ### Motion
 
