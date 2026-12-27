@@ -95,12 +95,14 @@ export default function HomePage() {
                 <div className="flex flex-wrap gap-3">
                   <Link
                     href="/projects"
+                    prefetch={false}
                     className="inline-flex h-10 items-center justify-center rounded-control border border-hero-fg bg-hero-fg px-5 font-display text-[0.875rem] font-semibold text-hero-bg transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-fg"
                   >
                     Explore projects
                   </Link>
                   <Link
                     href="/resume"
+                    prefetch={false}
                     className="inline-flex h-10 items-center justify-center rounded-control border border-header-line bg-transparent px-5 font-display text-[0.875rem] font-medium text-hero-fg transition-colors hover:border-hero-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-fg"
                   >
                     View resume
@@ -111,6 +113,7 @@ export default function HomePage() {
               {spotlightProject ? (
                 <Link
                   href={`/projects/${spotlightProject.slug}`}
+                  prefetch={false}
                   className="group flex w-full max-w-[260px] flex-col overflow-hidden rounded-card border border-preview-card-border bg-preview-card-bg p-2.5 text-preview-card-fg transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-fg lg:justify-self-end"
                 >
                   <ProjectCover
@@ -128,7 +131,7 @@ export default function HomePage() {
                       />
                       <span className="truncate">{spotlightProject.title}</span>
                     </span>
-                    <span className="shrink-0 opacity-70">
+                    <span className="shrink-0 opacity-85">
                       /{spotlightProject.type}
                     </span>
                   </div>
@@ -152,6 +155,7 @@ export default function HomePage() {
 
               <Link
                 href="/contact"
+                prefetch={false}
                 className="group flex w-full max-w-[300px] items-center gap-3.5 rounded-card bg-cta-card-bg p-3.5 text-cta-card-fg transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hero-fg"
               >
                 <span
@@ -248,6 +252,7 @@ export default function HomePage() {
 
               <Link
                 href="/projects"
+                prefetch={false}
                 className="group inline-flex h-10 items-center gap-2 rounded-control border border-reed bg-pool px-4 font-mono text-xs font-medium tracking-[0.04em] text-sand uppercase transition-colors hover:border-aqua hover:text-aqua"
               >
                 <span>View all ({String(projects.length).padStart(2, "0")})</span>
@@ -269,8 +274,10 @@ export default function HomePage() {
                     {project.caseStudyAllowed ? (
                       <Link
                         href={`/projects/${project.slug}`}
-                        aria-label={project.title}
-                        className="block p-4 pb-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua"
+                        prefetch={false}
+                        tabIndex={-1}
+                        aria-hidden="true"
+                        className="block p-4 pb-0"
                       >
                         <ProjectCover
                           title={project.title}
@@ -298,6 +305,7 @@ export default function HomePage() {
                           {project.caseStudyAllowed ? (
                             <Link
                               href={`/projects/${project.slug}`}
+                              prefetch={false}
                               className="rounded-control transition-colors hover:text-aqua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua"
                             >
                               {project.title}
@@ -323,6 +331,7 @@ export default function HomePage() {
                         {project.caseStudyAllowed ? (
                           <Link
                             href={`/projects/${project.slug}`}
+                            prefetch={false}
                             className="font-mono text-xs font-medium text-sand uppercase underline decoration-reed-strong underline-offset-4 transition-colors hover:text-aqua hover:decoration-aqua"
                           >
                             Details
@@ -392,6 +401,7 @@ export default function HomePage() {
               <div className="pt-1">
                 <Link
                   href="/about"
+                  prefetch={false}
                   className="inline-flex items-center gap-2 rounded-control font-mono text-xs font-medium tracking-[0.04em] text-sand uppercase underline decoration-aqua underline-offset-4 transition-colors hover:text-aqua"
                 >
                   <span>Read education and experience</span>
@@ -455,6 +465,7 @@ export default function HomePage() {
               <div className="flex flex-wrap justify-center gap-3 pt-2">
                 <Link
                   href="/contact"
+                  prefetch={false}
                   className="inline-flex h-11 items-center gap-2 rounded-control border border-aqua bg-aqua px-6 font-display text-[0.9375rem] font-semibold text-accent-ink transition-opacity hover:opacity-90"
                 >
                   <span>Open contact form</span>

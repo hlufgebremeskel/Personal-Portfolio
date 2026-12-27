@@ -58,16 +58,16 @@
   --ochre: #9a5b00;
   --status: #16a34a;
 
-  --hero-bg: #d44316;
+  --hero-bg: #c83c12;
   --hero-fg: #ffffff;
-  --hero-muted: rgba(255, 255, 255, 0.9);
+  --hero-muted: #fff3ec;
   --hero-line: rgba(255, 255, 255, 0.18);
   --hero-ghost: rgba(255, 255, 255, 0.14);
 
-  --header-bg: #d44316;
+  --header-bg: #c83c12;
   --header-fg: #ffffff;
-  --header-muted: rgba(255, 255, 255, 0.85);
-  --header-line: rgba(255, 255, 255, 0.22);
+  --header-muted: #fff3ec;
+  --header-line: rgba(255, 255, 255, 0.24);
 
   --cta-card-bg: #0a0a0a;
   --cta-card-fg: #ffffff;

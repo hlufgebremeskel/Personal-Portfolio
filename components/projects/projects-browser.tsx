@@ -144,8 +144,10 @@ export function ProjectsBrowser({ projects }: ProjectsBrowserProps) {
                     {project.caseStudyAllowed ? (
                       <Link
                         href={`/projects/${project.slug}`}
-                        aria-label={project.title}
-                        className="block p-4 pb-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua"
+                        prefetch={false}
+                        tabIndex={-1}
+                        aria-hidden="true"
+                        className="block p-4 pb-0"
                       >
                         <ProjectCover
                           title={project.title}
@@ -173,6 +175,7 @@ export function ProjectsBrowser({ projects }: ProjectsBrowserProps) {
                           {project.caseStudyAllowed ? (
                             <Link
                               href={`/projects/${project.slug}`}
+                              prefetch={false}
                               className="rounded-control transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua"
                             >
                               {project.title}
@@ -198,6 +201,7 @@ export function ProjectsBrowser({ projects }: ProjectsBrowserProps) {
                         {project.caseStudyAllowed ? (
                           <Link
                             href={`/projects/${project.slug}`}
+                            prefetch={false}
                             className="font-sans text-[0.875rem] font-medium text-sand underline decoration-reed-strong underline-offset-4 transition-colors hover:decoration-aqua"
                           >
                             View details

@@ -41,6 +41,7 @@ export function SiteFooter({ profile, socials }: SiteFooterProps) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    prefetch={false}
                     className="inline-flex items-center gap-1.5 rounded-control font-sans text-[0.9375rem] text-sand transition-colors hover:text-aqua focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua"
                   >
                     <span>{link.label}</span>

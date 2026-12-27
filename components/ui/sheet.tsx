@@ -1,7 +1,14 @@
 "use client";
 
 import { X } from "lucide-react";
-import { useEffect, useId, useRef, type MouseEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -13,9 +20,12 @@ interface SheetProps {
   className?: string;
 }
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 /**
- * Accessible slide-over sheet built on the native <dialog> element so Escape,
- * focus containment, top-layer stacking, and focus restoration work natively.
+ * Accessible slide-over sheet built on native <dialog> with explicit Tab/Shift+Tab
+ * cycling so keyboard focus stays strictly trapped inside the sheet.
  */
 export function Sheet({ open, onOpenChange, title, children, className }: SheetProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -50,12 +60,46 @@ export function Sheet({ open, onOpenChange, title, children, className }: SheetP
     }
   }
 
+  function handleKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
+    if (event.key !== "Tab") {
+      return;
+    }
+
+    const dialog = dialogRef.current;
+    if (!dialog) {
+      return;
+    }
+
+    const focusable = Array.from(
+      dialog.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+    ).filter((element) => element.offsetParent !== null);
+
+    if (focusable.length === 0) {
+      return;
+    }
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (!first || !last) {
+      return;
+    }
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
   return (
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
       onClose={() => onOpenChange(false)}
       onClick={handleBackdropClick}
+      onKeyDown={handleKeyDown}
       className={cn(
         "m-0 ml-auto h-dvh max-h-dvh w-[min(86vw,320px)] max-w-none overflow-y-auto border-l border-reed bg-ink p-0 text-sand",
         className,

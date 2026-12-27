@@ -1,6 +1,5 @@
 "use client";
 
-import { MotionConfig, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -56,45 +55,39 @@ export function SiteHeader({
           </span>
         </Link>
 
-        <MotionConfig reducedMotion="user">
-          <nav
-            aria-label="Primary navigation"
-            className="hidden items-center gap-1 md:flex"
-          >
-            {siteNavLinks.map((link) => {
-              const active = isActiveRoute(pathname, link.href);
-              const count = countByHref[link.href];
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={active ? "page" : undefined}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center gap-1 md:flex"
+        >
+          {siteNavLinks.map((link) => {
+            const active = isActiveRoute(pathname, link.href);
+            const count = countByHref[link.href];
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                prefetch={false}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "relative inline-flex items-baseline gap-0.5 rounded-control px-3 py-2 font-sans text-[0.875rem] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-header-fg motion-reduce:transition-none",
+                  active ? "text-header-fg" : "text-header-muted hover:text-header-fg",
+                )}
+              >
+                <span>{link.label}</span>
+                {count ? (
+                  <sup className="font-mono text-[0.625rem]">({count})</sup>
+                ) : null}
+                <span
+                  aria-hidden="true"
                   className={cn(
-                    "relative inline-flex items-baseline gap-0.5 rounded-control px-3 py-2 font-sans text-[0.875rem] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-header-fg motion-reduce:transition-none",
-                    active
-                      ? "text-header-fg"
-                      : "text-header-muted hover:text-header-fg",
+                    "absolute right-3 bottom-1 left-3 h-[1.5px] origin-left bg-header-fg transition-transform duration-200 motion-reduce:transition-none",
+                    active ? "scale-x-100" : "scale-x-0",
                   )}
-                >
-                  <span>{link.label}</span>
-                  {count ? (
-                    <sup className="font-mono text-[0.625rem] opacity-80">
-                      ({count})
-                    </sup>
-                  ) : null}
-                  {active ? (
-                    <motion.span
-                      layoutId="site-nav-underline"
-                      aria-hidden="true"
-                      transition={{ type: "spring", stiffness: 500, damping: 42 }}
-                      className="absolute right-3 bottom-1 left-3 h-[1.5px] bg-header-fg"
-                    />
-                  ) : null}
-                </Link>
-              );
-            })}
-          </nav>
-        </MotionConfig>
+                />
+              </Link>
+            );
+          })}
+        </nav>
 
         <div className="flex items-center gap-2.5">
           <ThemeToggle compact onHero />
@@ -123,6 +116,7 @@ export function SiteHeader({
                   <li key={link.href}>
                     <Link
                       href={link.href}
+                      prefetch={false}
                       aria-current={active ? "page" : undefined}
                       onClick={() => setMenuOpen(false)}
                       className={cn(
