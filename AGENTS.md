@@ -53,7 +53,7 @@ Dark (pure black + vermilion orange accent) is the default theme. The toggle swi
 | `tone-muted` | `#7A7A7A`      | `#6B6B6B`     | Dual-tone secondary display words           |
 | `aqua`       | `#F05A28`      | `#C83C12`     | Vermilion orange accent and primary buttons |
 | `accent-ink` | `#000000`      | `#FFFFFF`     | Text on `bg-aqua` buttons                   |
-| `hero-bg`    | `#000000`      | `#D44316`     | Hero and CTA band background                |
+| `hero-bg`    | `#000000`      | `#C83C12`     | Hero and CTA band background                |
 | `ochre`      | `#E5A93B`      | `#9A5B00`     | Planned future step, form errors            |
 | `status`     | `#22C55E`      | `#16A34A`     | Live availability dot                       |
 

@@ -56,7 +56,8 @@ Open `http://localhost:3000` in your browser. All variables in `.env.example` ar
 | `pnpm start`     | Serve the production build                                   |
 | `pnpm lint`      | Run ESLint across the repository                             |
 | `pnpm typecheck` | Run TypeScript strict type checking (`tsc --noEmit`)         |
-| `pnpm test`      | Placeholder until Vitest is added in a later phase           |
+| `pnpm test`      | Run Vitest unit tests (`vitest run`)                         |
+| `pnpm test:e2e`  | Run Playwright E2E, axe-core, and responsive tests           |
 | `pnpm format`    | Format files with Prettier and `prettier-plugin-tailwindcss` |
 
 ## Project structure
