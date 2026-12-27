@@ -4,10 +4,10 @@ import path from "node:path";
 import matter from "gray-matter";
 import { z } from "zod";
 import { projects } from "@/data";
+import { isValidSlug } from "@/lib/format";
 import { TODO_VALUE } from "@/lib/utils";
 
 const PROJECTS_CONTENT_DIR = path.join(process.cwd(), "content", "projects");
-const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 const todoOrNonEmptyString = z.union([z.literal(TODO_VALUE), z.string().trim().min(1)]);
 
@@ -35,7 +35,7 @@ export interface ProjectMdxContent {
 }
 
 function getMdxFilePath(slug: string): string | null {
-  if (!SLUG_PATTERN.test(slug)) {
+  if (!isValidSlug(slug)) {
     return null;
   }
 

@@ -8,6 +8,7 @@ import {
   useSpring,
 } from "motion/react";
 import { useRef } from "react";
+import { formatDateRange, parseStartTimestamp } from "@/lib/format";
 export interface ResolvedEducationItem {
   id: string;
   institution: string;
@@ -52,36 +53,6 @@ interface ThePathProps {
   education: ReadonlyArray<ResolvedEducationItem>;
   experiences: ReadonlyArray<ResolvedExperienceItem>;
   planned: ResolvedPlannedMilestone;
-}
-
-function formatDateRange(
-  start: string | undefined,
-  end: string | undefined,
-): string | undefined {
-  if (start && end) {
-    return `${start} to ${end}`;
-  }
-  return start ?? end;
-}
-
-function parseStartTimestamp(start: string | undefined): number {
-  if (!start) {
-    return Number.MAX_SAFE_INTEGER;
-  }
-
-  const monthYear = /^(\d{2})\/(\d{4})$/.exec(start);
-  if (monthYear) {
-    const month = Number(monthYear[1]);
-    const year = Number(monthYear[2]);
-    return year * 100 + month;
-  }
-
-  const yearOnly = /^(\d{4})/.exec(start);
-  if (yearOnly) {
-    return Number(yearOnly[1]) * 100;
-  }
-
-  return Number.MAX_SAFE_INTEGER;
 }
 
 type TimelineEntry =

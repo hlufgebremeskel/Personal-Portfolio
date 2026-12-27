@@ -5,9 +5,10 @@ import type { Metadata } from "next";
 import { SiteShell } from "@/components/layout/site-shell";
 import { PrintButton } from "@/components/resume/print-button";
 import { education, experiences, profile, projects, skills } from "@/data";
+import { formatDateRange } from "@/lib/format";
 import { getOrderedProjects } from "@/lib/projects";
 import { buildPageMetadata } from "@/lib/seo";
-import { filterPresent, isPresent, resolveOptional, type MaybeTodo } from "@/lib/utils";
+import { filterPresent, isPresent, resolveOptional } from "@/lib/utils";
 
 const CV_PUBLIC_URL = "/cv/Hluf-Gebremeskel-CV.pdf";
 const CV_DISK_PATH = path.join(
@@ -22,18 +23,6 @@ export const metadata: Metadata = buildPageMetadata({
   description: `Curriculum vitae for ${profile.fullName}, ${profile.role}.`,
   pathname: "/resume",
 });
-
-function formatDateRange(
-  start: MaybeTodo<string>,
-  end: MaybeTodo<string>,
-): string | undefined {
-  const resolvedStart = resolveOptional(start);
-  const resolvedEnd = resolveOptional(end);
-  if (resolvedStart && resolvedEnd) {
-    return `${resolvedStart} to ${resolvedEnd}`;
-  }
-  return resolvedStart ?? resolvedEnd;
-}
 
 export default function ResumePage() {
   const hasCvPdf = existsSync(CV_DISK_PATH);
